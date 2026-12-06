@@ -175,4 +175,295 @@ Can this implementation be exploited?
 - PII handling
 - OWASP Top 10 risks
 
-## Review 
+## Review Checklist
+
+- Are inputs sanitized?
+- Are secrets protected?
+- Is access properly controlled?
+- Is data encrypted where necessary?
+- Is audit logging required?
+
+## Rubric
+
+| Score | Assessment |
+|---------|----------|
+| 1 | Critical vulnerability |
+| 2 | High risk |
+| 3 | Basic protection |
+| 4 | Secure implementation |
+| 5 | Security-first design |
+
+---
+
+# Maintainability (M)
+
+## Key Question
+
+Can another engineer understand and extend this solution?
+
+## Evaluation Areas
+
+- Readability
+- Naming consistency
+- Separation of concerns
+- SOLID principles
+- Technical debt
+- Duplication
+
+## Review Checklist
+
+- Is the code self-explanatory?
+- Are responsibilities well-defined?
+- Is duplication minimized?
+- Is architecture respected?
+
+## Rubric
+
+| Score | Assessment |
+|---------|----------|
+| 1 | Difficult to maintain |
+| 2 | High technical debt |
+| 3 | Understandable |
+| 4 | Clean structure |
+| 5 | Highly maintainable |
+
+---
+
+# Testability (T)
+
+## Key Question
+
+Can we confidently verify the solution?
+
+## Evaluation Areas
+
+- Unit testing
+- Integration testing
+- Contract testing
+- Dependency isolation
+- Deterministic behavior
+
+## Review Checklist
+
+- Is the code easy to test?
+- Can dependencies be mocked?
+- Are tests meaningful?
+- Does coverage exist for critical paths?
+
+## Rubric
+
+| Score | Assessment |
+|---------|----------|
+| 1 | Untestable |
+| 2 | Difficult to test |
+| 3 | Basic testing possible |
+| 4 | Well-tested |
+| 5 | Highly testable design |
+
+---
+
+# Observability (O)
+
+## Key Question
+
+Can we troubleshoot production issues effectively?
+
+## Evaluation Areas
+
+- Logging
+- Metrics
+- Distributed tracing
+- Correlation IDs
+- Alerting
+- Dashboards
+
+## Review Checklist
+
+- Can failures be identified quickly?
+- Are metrics available?
+- Are requests traceable across services?
+- Is alerting possible?
+
+## Rubric
+
+| Score | Assessment |
+|---------|----------|
+| 1 | Black box |
+| 2 | Limited visibility |
+| 3 | Logs only |
+| 4 | Well-observed |
+| 5 | Fully observable |
+
+---
+
+# Deployability (D)
+
+## Key Question
+
+Can this change be released safely?
+
+## Evaluation Areas
+
+- Backward compatibility
+- Rollback strategy
+- Feature flags
+- Database migrations
+- Release strategy
+- Operational readiness
+
+## Review Checklist
+
+- Can the change be rolled back?
+- Is it backward compatible?
+- Does it support progressive rollout?
+- Are migrations safe?
+
+## Rubric
+
+| Score | Assessment |
+|---------|----------|
+| 1 | High deployment risk |
+| 2 | Difficult to release |
+| 3 | Deployable with caution |
+| 4 | Safe deployment |
+| 5 | Production-ready deployment |
+
+---
+
+# Pull Request Review Workflow
+
+```text
+                 Pull Request
+                       │
+                       ▼
+                PRFS-MTOD Scan
+                       │
+        ┌──────────────┼───────────────┐
+        ▼              ▼               ▼
+     Critical       Medium          Minor
+      Issues        Issues      Improvements
+        │              │               │
+        └──────────────┴───────────────┘
+                       │
+                       ▼
+                Review Decision
+```
+
+---
+
+# Using PRFS-MTOD with AI Coding Assistants
+
+One of the most effective uses of PRFS-MTOD is as a quality specification for AI-assisted development.
+
+Rather than asking:
+
+```text
+Generate a Spring Boot REST API.
+```
+
+Provide explicit quality objectives:
+
+```text
+Generate a Spring Boot Order API.
+
+Evaluate all design decisions using PRFS-MTOD.
+
+Performance:
+- Avoid N+1 queries
+- Support pagination
+
+Reliability:
+- Add timeout handling
+- Add retries where appropriate
+
+Functionality:
+- Validate inputs
+- Handle edge cases
+
+Security:
+- Implement RBAC
+- Prevent injection attacks
+
+Maintainability:
+- Apply SOLID principles
+
+Testability:
+- Generate unit tests
+
+Observability:
+- Add structured logging and metrics
+
+Deployability:
+- Ensure backward compatibility
+```
+
+This transforms AI from a code generator into a quality-aware engineering assistant.
+
+---
+
+# Using PRFS-MTOD for AI Code Review
+
+AI can also be used as a reviewer.
+
+Example prompt:
+
+```text
+Review this pull request using the PRFS-MTOD framework.
+
+For each category:
+
+1. Assign a score from 1-5
+2. Explain reasoning
+3. Identify risks
+4. Recommend improvements
+
+Rank findings by severity.
+```
+
+Expected output:
+
+```text
+Performance:    4/5
+Reliability:    2/5
+Functionality:  5/5
+Security:       4/5
+Maintainability:4/5
+Testability:    3/5
+Observability:  2/5
+Deployability:  4/5
+```
+
+---
+
+# Human + AI Collaboration
+
+```text
+                Requirements
+                       │
+                       ▼
+                AI Generation
+                       │
+                       ▼
+                  PRFS-MTOD
+                       │
+          ┌────────────┴─────────────┐
+          ▼                          ▼
+      AI Review              Human Review
+          │                          │
+          └────────────┬─────────────┘
+                       ▼
+                Production Ready
+```
+
+---
+
+# Guiding Principle
+
+As AI accelerates software creation, engineering value increasingly shifts toward evaluation, trade-off analysis, architecture, risk management, and operational readiness.
+
+PRFS-MTOD is an attempt to provide a simple, memorable, and repeatable framework for making those evaluations consistently.
+
+> Faster code generation is valuable.
+>
+> Better engineering decisions are essential.
+
