@@ -350,8 +350,31 @@ Can this change be released safely?
                        ▼
                 Review Decision
 ```
+```
+              PRFS-MTOD
+        (Memory & Classification)
 
----
+                     │
+                     ▼
+
+              Review Order
+
+    1. Functionality
+          ▼
+    2. Performance
+          ▼
+    3. Reliability
+          ▼
+    4. Security
+          ▼
+    5. Maintainability
+          ▼
+    6. Testability
+          ▼
+    7. Observability
+          ▼
+    8. Deployability
+```
 
 # Using PRFS-MTOD with AI Coding Assistants
 
