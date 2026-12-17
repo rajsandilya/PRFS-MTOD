@@ -14,6 +14,9 @@ Functionality is the first evaluation dimension of PRFS-MTOD. Before examining p
 Each question requires evidence, not assumptions.
 
 ---
+![Functionality](./images/Functionality.png)
+
+---
 
 ## 1. Does the Code Actually Solve the Requirement?
 
