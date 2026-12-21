@@ -22,6 +22,9 @@ Two **governing factors** operate across *all eight dimensions* rather than beco
 
 These factors guide how quality is **measured, learned from, and improved**. They do not replace engineering judgment or guarantee defect-free, production-ready software.
 
+---
+![Functionality](./images/Governors.png)
+---
 ## 2. Research Hypothesis
 
 > **My hypothesis is that systematically evaluating code quality across the eight PRFS-MTOD dimensions can reduce downstream maintenance costs, recurring defects, production incidents, and technical debt. The next step is to validate that hypothesis through measurable project data.**
@@ -131,15 +134,16 @@ Use the **same observation period**, accounting rules, and scope for each projec
 
 ### Equation 4: Maintenance-Focused ROI
 
-$$
+```math
 \boxed{\text{Quality ROI} = \frac{\text{Avoided Maintenance Costs} - \text{Framework Adoption Costs}}{\text{Framework Adoption Costs}} \times 100\%}
-$$
+```
 
 ### Equation 5: Lifecycle-Focused ROI
 
-$$
+```math
 \boxed{\text{Quality ROI} = \frac{\text{Avoided Lifecycle Costs} - \text{Incremental Adoption Costs}}{\text{Incremental Adoption Costs}} \times 100\%}
-$$
+```
+
 
 **Definitions and precautions:**
 
