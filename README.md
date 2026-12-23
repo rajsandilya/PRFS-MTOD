@@ -129,7 +129,7 @@ What happens when dependencies fail?
 
 ---
 
-# Functionality (F)
+# Functionality (F) [Click here for details](./docs/functionality.md)
 
 ## Key Question
 
