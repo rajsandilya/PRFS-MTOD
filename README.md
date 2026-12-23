@@ -56,7 +56,7 @@ The framework is designed to answer a simple question:
 
 ![PRFS-MTOD Framework](PRFS-MTOD.png)
 
-# Performance (P)
+# Performance (P)  [Click here for details](./docs/performance.md)
 
 ## Key Question
 
