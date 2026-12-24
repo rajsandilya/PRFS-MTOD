@@ -6,6 +6,10 @@ Maintainability evaluates how safely, confidently, and economically an engineer 
 
 **Principle:** Maintainability is not about maximizing abstraction or minimizing lines of code. It is about making intent clear and future changes predictable.
 
+---
+![Functionality](./images/Maintainability-dim.png)
+---
+
 ## 1. Context before review
 
 Before judging a design, understand:
