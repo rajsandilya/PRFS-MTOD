@@ -6,6 +6,10 @@ Security evaluates whether an implementation protects identities, permissions, d
 
 **Guiding principle:** A secure cloud platform does not automatically make an application secure. Verify which controls the provider supplies, which the team must configure, and which the application must implement.
 
+---
+![Functionality](./images/Security-dim.png)
+---
+
 ## 1. Scope and security context
 
 Before scoring, the developer and reviewer should establish:
