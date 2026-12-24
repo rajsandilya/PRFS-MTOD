@@ -56,6 +56,48 @@ The framework is designed to answer a simple question:
 
 ![PRFS-MTOD Framework](PRFS-MTOD.png)
 
+## Governing Factors: Quality Economics & Continuous Quality Learning
+
+PRFS-MTOD evaluates software across eight quality dimensions. Two **governing factors** span **all eight dimensions** rather than adding new scoring dimensions. They connect engineering quality assessments with measurable lifecycle outcomes and feedback into future development.
+
+### 1. Quality Economics
+
+**Key question:** What does software quality cost or save over the full lifecycle?
+
+Quality Economics proposes measuring the trade-off between upfront implementation and review effort and downstream costs, including maintenance, recurring defects, incidents, rework, enhancements, and production support.
+
+- Compare comparable projects **with and without PRFS-MTOD**, or establish a before-and-after baseline.
+- Track development cost, framework adoption overhead, maintenance hours, incidents, rework, and enhancement effort over a consistent observation period.
+- Calculate total lifecycle cost and, where appropriate, quality ROI without double-counting expenses or savings.
+- Account for project complexity, team differences, and other confounding factors before attributing improvements to the framework.
+
+**Research status:** The hypothesis that PRFS-MTOD reduces long-term costs and defects is **not yet validated** by comparable project data. Higher upfront review costs must be included in any evaluation.
+
+### 2. Continuous Quality Learning
+
+**Key question:** What did production teach us, and how do we make the next implementation better?
+
+Continuous Quality Learning turns defects, reviews, and operational findings into improvements to the **inputs of software development**, not only patches to deployed code.
+
+1. Evaluate implementations against the eight PRFS-MTOD dimensions.
+2. Observe production outcomes and capture incidents, defects, and maintenance effort.
+3. Analyze root causes and identify whether requirements, architecture, implementation guidance, or tests need correction.
+4. Revise and version the appropriate requirements, designs, AI prompts, developer specifications, and review criteria.
+5. Link revisions to incidents, validation evidence, and regression tests; assess recurrence in later releases.
+
+This creates a traceable feedback loop while keeping business decisions and architecture changes with their accountable owners.
+
+### How They Work Together
+
+- **PRFS-MTOD dimensions** assess implementation quality.
+- **Quality Economics** measures the resulting costs, benefits, and operational outcomes.
+- **Continuous Quality Learning** uses those outcomes to improve future requirements, designs, prompts, and verification.
+- Subsequent iterations are re-evaluated for both quality and lifecycle impact.
+
+> **Guiding question:** Did we build quality software, what did it cost to maintain, and what did we learn to make the next implementation better?
+
+For the proposed research design, metrics, lifecycle-cost and ROI equations, versioning convention, and adoption checklist, see [Governing Factors](.docs/Governing-Factors.md).
+
 # Performance (P)  [Click here for details](./docs/performance.md)
 
 ## Key Question
