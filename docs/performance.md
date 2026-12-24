@@ -3,9 +3,9 @@
 > **Key question: Can this solution scale efficiently?**
 
 Performance is evaluated **after functional correctness**. A fast implementation that produces incorrect business results is not acceptable. Performance means meeting documented latency, throughput, resource, and cost targets as demand grows, rather than merely optimizing code in isolation.
+
 ---
 ![Functionality](./images/Performance-dim.png)
-
 ---
 
 ## 1. Performance Contract (Before Coding)
