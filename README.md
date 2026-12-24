@@ -135,7 +135,7 @@ Can this solution scale efficiently?
 
 ---
 
-# Reliability (R)
+# Reliability (R)  [Click here for details](./docs/reliability.md)
 
 ## Key Question
 
