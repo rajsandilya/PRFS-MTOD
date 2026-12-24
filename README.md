@@ -239,7 +239,7 @@ Can this implementation be exploited?
 
 ---
 
-# Maintainability (M)
+# Maintainability (M) [Click here for details](./docs/maintainability.md)
 
 ## Key Question
 
