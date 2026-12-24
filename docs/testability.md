@@ -6,6 +6,10 @@ Testability evaluates whether software behavior can be observed, controlled, and
 
 **Core principle:** Passing tests and high code coverage do not, by themselves, establish correctness. Tests must detect meaningful deviations from independently defined expectations.
 
+---
+![Functionality](./images/Testability-dim.png)
+---
+
 ## 1. Establish context before scoring
 
 Reviewers should understand:
