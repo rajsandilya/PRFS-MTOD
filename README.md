@@ -96,7 +96,7 @@ This creates a traceable feedback loop while keeping business decisions and arch
 
 > **Guiding question:** Did we build quality software, what did it cost to maintain, and what did we learn to make the next implementation better?
 
-For the proposed research design, metrics, lifecycle-cost and ROI equations, versioning convention, and adoption checklist, see [Governing Factors](.docs/Governing-Factors.md).
+For the proposed research design, metrics, lifecycle-cost and ROI equations, versioning convention, and adoption checklist, see **[Governing Factors](./docs/Governing-Factors.md)**.
 
 # Performance (P)  [Click here for details](./docs/performance.md)
 
