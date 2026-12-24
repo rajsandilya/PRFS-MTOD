@@ -6,6 +6,10 @@ Deployability evaluates whether software can move into production predictably, w
 
 **Guiding principle:** Code that works in development is not necessarily safe to release. A production-ready change must account for existing users, running versions, persistent data, external dependencies, and operational support.
 
+---
+![Functionality](./images/Deployability-dim.png)
+---
+
 ## 1. Understand the release context
 
 Before scoring, determine:
