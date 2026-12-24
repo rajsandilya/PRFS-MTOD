@@ -6,6 +6,10 @@ Reliability evaluates whether software can preserve correct behavior, protect da
 
 This is one of the eight PRFS-MTOD quality dimensions. **Quality Economics** and **Continuous Quality Learning** govern how its outcomes are measured and improved; they are not additional scoring dimensions.
 
+---
+![Functionality](./images/Reliability-dim.png)
+---
+
 ## 1. Objectives
 
 - Prevent isolated dependency failures from becoming cascading outages.
