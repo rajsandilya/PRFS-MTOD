@@ -204,7 +204,7 @@ Does it meet business requirements?
 
 ---
 
-# Security (S)
+# Security (S) [Click here for details](./docs/security.md)
 
 ## Key Question
 
