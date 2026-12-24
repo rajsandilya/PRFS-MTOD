@@ -357,6 +357,12 @@ Use this score **alongside** the PASS / FAIL / INCOMPLETE / BLOCKED status. Scor
 
 > **Note:** The performance-oriented rubric ("Severe performance issues" through "Optimized and scalable") belongs in the separate **Performance** page. The scale above applies the same 1–5 format to **Functionality**.
 
+## 12. Governing Factors
+
+**Quality Economics:** Compare the costs of implementing and validating business requirements against the costs of functional defects, rework, customer impact, and production incidents. Evaluate whether upfront investment in functional correctness reduces long-term maintenance costs.
+
+**Continuous Quality Learning:** Link production functional defects to versioned business requirements, acceptance criteria, AI prompts, and regression tests. Use root-cause analysis to identify missing or misunderstood business rules and improve future implementations.
+
 ---
 
 ## References
