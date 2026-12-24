@@ -6,6 +6,10 @@ Observability evaluates whether engineers can infer what a running system is doi
 
 **Guiding principle:** A system is not truly observable simply because it emits telemetry. Its signals must answer meaningful operational and business questions when something goes wrong.
 
+---
+![Functionality](./images/Observability-dim.png)
+---
+
 ## 1. Understand the deployment and business context
 
 Before scoring, determine:
