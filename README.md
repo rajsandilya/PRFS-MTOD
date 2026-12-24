@@ -54,7 +54,7 @@ The framework is designed to answer a simple question:
 
 ---
 
-![PRFS-MTOD Framework](PRFS-MTOD.png)
+![PRFS-MTOD Framework](./docs/images/PRFS-MTOD.png)
 
 ## Governing Factors: Quality Economics & Continuous Quality Learning
 
