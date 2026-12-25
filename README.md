@@ -534,3 +534,16 @@ PRFS-MTOD is an attempt to provide a simple, memorable, and repeatable framework
 >
 > Better engineering decisions are essential.
 
+## Potential Challenges & Areas to Watch
+
+While PRFS-MTOD provides a comprehensive approach to software quality evaluation, practical adoption requires balancing engineering rigor with development efficiency.
+
+Key considerations include avoiding PR review fatigue, managing AI prompt complexity, and ensuring consistency in quality scoring across engineers and AI models.
+
+To address these challenges, PRFS-MTOD encourages risk-based review tiers, focused AI evaluation workflows, and evidence-based scoring.
+
+**Guiding Principle:** PRFS-MTOD should be comprehensive in scope, but proportional in application.
+
+For detailed challenges, recommendations, and mitigation strategies, see [Potential Challenges & Areas to Watch](docs/Potential%20Challenges%20and%20Areas%20to%20Watch.md).
+
+
