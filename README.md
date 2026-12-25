@@ -418,6 +418,20 @@ Can this change be released safely?
     8. Deployability
 ```
 
+## Risk-Adaptive PRFS-MTOD Reviews
+
+PRFS-MTOD is **comprehensive in scope but proportional in application**. The eight quality dimensions remain the common review model, while review depth depends on business and technical risk.
+
+- **Lightweight:** Focus on affected dimensions for well-understood, low-risk changes.
+- **Standard:** Review relevant dimensions, integrations, and operational implications for routine features and nontrivial changes.
+- **Full:** Assess all eight dimensions for high-impact, security-sensitive, architectural, or data-migration changes.
+
+A small diff is not automatically low risk. Use the [Risk Classification and Escalation Checklist](docs/Risk-Classification-and-Escalation.md) to choose and, when necessary, escalate the tier. Scores must be evidence-based; **Not assessed** is not a passing score, and critical blockers cannot be offset by a high aggregate score.
+
+AI-assisted work can use a **two-pass workflow**: implement core business behavior with essential constraints first, then perform a focused PRFS-MTOD audit. Apply **Quality Economics** and **Continuous Quality Learning** across all tiers to measure review effort, downstream outcomes, and improvements to future requirements, prompts, and tests.
+
+**Further guidance:** [Review Tiers](docs/Review-Tiers.md) | [Risk Classification](docs/Risk-Classification-and-Escalation.md) | [Scoring Calibration](docs/Scoring-Calibration-Guide.md) | [Adoption Evidence Tracker](docs/Adoption-Evidence-Tracker.md).
+
 # Using PRFS-MTOD with AI Coding Assistants
 
 One of the most effective uses of PRFS-MTOD is as a quality specification for AI-assisted development.
