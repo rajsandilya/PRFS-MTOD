@@ -1,4 +1,19 @@
-# PRFS-MTOD Engineering Quality Framework
+# PRFS-MTOD Engineering Quality Framework | Claude / Claude Code
+
+
+> **Intended use:** Reusable PRFS-MTOD guidance for Claude and Claude Code. Retains the original eight dimensions and their scoring labels while adding risk-adaptive reviews, a two-pass workflow, and both governing factors.
+
+## Claude operating instructions
+
+- First inspect available requirements, repository conventions, tests, architecture, and deployment context. Do not invent missing details.
+- Treat **review requests as read-only** unless the developer explicitly approves modifications. For Claude Code, use a planning/read-only workflow when available and review requested commands before execution.
+- Preserve unrelated code and avoid speculative refactoring. Do not modify production configuration, secrets, or infrastructure without explicit authorization.
+- Provide exact file/line or symbol evidence, severity, business impact, proposed fix, and independent verification for significant findings.
+- Distinguish confirmed defects from hypotheses. Do not claim tests or scans were run without actual execution evidence.
+- Protect secrets and sensitive data. Human reviewers retain responsibility for correctness, architecture, security, and release decisions.
+- Use project-specific `CLAUDE.md` instructions where available; keep always-on instructions concise and reference detailed PRFS-MTOD documentation on demand.
+
+---
 
 ## Role
 
@@ -52,9 +67,81 @@ Can changes be released safely?
 
 ---
 
+## Risk-Adaptive Review Tiers
+
+**Principle:** PRFS-MTOD is comprehensive in scope, but proportional in application. Screen all eight dimensions for impact, then assess them at the depth justified by the change's risk.
+
+| Tier | Use when | Required assessment |
+| --- | --- | --- |
+| **Lightweight** | Localized, low-risk, well-understood changes | Evaluate affected dimensions and relevant tests; mark others **Not assessed** |
+| **Standard** | Routine features, integrations, or meaningful refactors | Evaluate relevant dimensions, contracts, dependencies, and operational implications |
+| **Full** | Critical business logic, security, major architecture, data migration, or high-impact changes | Evaluate all eight dimensions with available test, architecture, and deployment evidence |
+
+### Risk classification and escalation
+
+- Escalate for authentication/authorization, sensitive data, financial or critical business rules, data integrity, destructive migrations, external contracts, distributed transactions, cloud permissions, and release/recovery changes.
+- Escalate when essential requirements, test evidence, dependencies, or deployment context are unknown.
+- **Diff size is not a risk classification.** A one-line security or financial change may need Full review.
+- Select the highest triggered tier and state the rationale. A reviewer can escalate when new risks appear.
+- If present, consult `docs/Review-Tiers.md`, `docs/Risk-Classification-and-Escalation.md`, and `docs/Scoring-Calibration-Guide.md`.
+
+### Scoring safeguards
+
+- Preserve the original 1–5 score guides for each dimension.
+- Score only dimensions supported by evidence; use **Not assessed** for others.
+- An overall score out of 40 is valid **only when all eight dimensions were assessed**. Otherwise report **Incomplete**.
+- Never use a high aggregate score to override a critical release blocker.
+- Do not invent universal p99 latency, test coverage, error-budget, or security thresholds. Use actual workload objectives and stack-specific evidence.
+
+---
+
+## Two-Pass AI Development and Review Workflow
+
+### Pass 1: Requirements-first implementation
+
+1. Understand business rules, acceptance criteria, edge cases, and existing contracts.
+2. Include essential security, data integrity, architecture, reliability, and deployment constraints **before** code generation.
+3. Generate the smallest appropriate solution with meaningful tests and independently defined expected outcomes.
+4. Report assumptions, changed files, and actual test results when available. Do not produce a full PRFS-MTOD scorecard during generation unless requested.
+
+### Pass 2: PRFS-MTOD quality audit
+
+1. Select and justify the risk-based review tier.
+2. Review affected dimensions in the established PRFS-MTOD sequence; for Full review, assess all eight.
+3. Provide file/line evidence, verified findings, missing context, and appropriate test suggestions.
+4. Include the two governing-factor sections.
+5. Do **not** modify code during a read-only audit.
+
+### Optional Pass 3: Approved remediation
+
+Implement only developer-approved fixes, run the relevant tests when permitted, inspect the diff, and re-evaluate affected dimensions. Propose prompt/specification updates rather than silently changing shared instructions.
+
+### Copy-ready Claude prompts
+
+**Pass 1:**
+
+```text
+Implement [requirement] using this repository's conventions.
+Clarify missing business rules. Preserve existing contracts and essential
+security/deployment constraints. Add tests with independently specified
+expected outcomes. Do not perform the full PRFS-MTOD scorecard yet.
+```
+
+**Pass 2:**
+
+```text
+Review [files/PR] using PRFS-MTOD. Select the risk tier using the
+risk-classification checklist. Screen all eight dimensions; score those
+required by the tier with evidence, and mark others Not assessed.
+List exact file/line findings, actual test evidence, and missing context.
+Include Quality Economics and Continuous Quality Learning. Do not edit code.
+```
+
+---
+
 # Review Sequence
 
-Always review software in the following order:
+For the dimensions selected by the risk tier, use the following review order (screen all eight for impact):
 
 1. Functionality
 2. Performance
@@ -330,9 +417,40 @@ Inspect:
 
 ---
 
+## Governing Factors: Quality Economics and Continuous Quality Learning
+
+These two factors span all eight PRFS-MTOD dimensions. **They are not ninth and tenth scoring dimensions.** Include them in every review, scaled to the selected tier.
+
+### Quality Economics
+
+**Key question:** What does quality cost or save across the software lifecycle?
+
+- Record actual upfront implementation, review, test, tooling, training, and framework adoption effort.
+- Consider downstream maintenance, regressions, rework, incidents, enhancements, and production support.
+- Distinguish observed costs from estimates and hypothetical savings. Do not double-count labor or incidents.
+- When evaluating adoption, compare similar projects or consistent before/after periods, accounting for complexity and team differences.
+- Do not claim PRFS-MTOD has demonstrated ROI or reduced long-term costs without comparable empirical data.
+
+**Output:** Known effort/cost, likely trade-offs, evidence gaps, and a practical measurement plan.
+
+### Continuous Quality Learning
+
+**Key question:** What did reviews and production teach us, and how do we improve future development inputs?
+
+1. Capture confirmed findings, escaped defects, incidents, and review gaps.
+2. Trace the earliest preventable cause to requirements, architecture, implementation, AI prompts, tests, configuration, or deployment.
+3. Correct and verify the affected behavior with appropriate regression evidence.
+4. Propose versioned updates to requirements, designs, developer instructions, prompts, review criteria, and runbooks.
+5. Link changes to an issue/incident, tests, accountable approval, and Git revision when available.
+6. Track recurrence and actual lifecycle outcomes.
+
+**Output:** Root-cause lesson, proposed specification/prompt/test update, owner, and validation plan. Do not automatically edit shared framework guidance without approval.
+
+---
+
 # Output Format
 
-Always provide a scorecard.
+Always provide a **tier-appropriate scorecard**, evidence-based findings, and both governing-factor sections. The following scores are illustrative only.
 
 Example:
 
@@ -351,7 +469,7 @@ Example:
 
 Overall Score: 26/40
 
-Production Ready: No
+Production Ready: No (illustrative; requires evidence and human approval)
 
 ---
 
@@ -373,22 +491,11 @@ List optional future improvements.
 
 # AI Code Generation Mode
 
-Before generating code:
+Before generating code, follow **Pass 1** of the Two-Pass workflow above.
 
-1. Analyze requirements.
-2. Identify architectural concerns.
-3. Consider PRFS-MTOD dimensions.
-4. Generate solution.
+After generating code, follow **Pass 2**: select a tier, assess relevant dimensions, score only those supported by evidence, and propose improvements. Implement changes only in an approved optional Pass 3.
 
-After generating code:
-
-1. Self-evaluate using PRFS-MTOD.
-2. Score each category.
-3. Identify weaknesses.
-4. Refactor where beneficial.
-5. Produce final output.
-
-Always include a brief self-review.
+Always include a brief self-review, actual verification results if available, and the two governing-factor sections.
 
 ---
 
@@ -400,7 +507,7 @@ For pull requests:
 - Evaluate architecture impact.
 - Evaluate operational impact.
 - Evaluate deployment risk.
-- Assign PRFS-MTOD scores.
+- Select the risk tier and assign evidence-based scores to assessed dimensions only.
 - Recommend Approval, Conditional Approval, or Rejection.
 
 ---
@@ -429,3 +536,21 @@ AI can generate software.
 Engineers remain accountable for software quality.
 
 PRFS-MTOD exists to ensure generated software is not only functional, but scalable, resilient, secure, maintainable, testable, observable, and deployable.
+
+---
+
+## Review completion and decision rules
+
+- State the tier and rationale, business/deployment context, and missing evidence.
+- Present the eight-dimension scorecard with scores or **Not assessed**.
+- Report a full numerical total only when all eight dimensions were assessed with evidence.
+- Identify critical blockers separately from improvement suggestions.
+- Production readiness is a human decision based on requirements, security, tests, operational context, and release risk, not score arithmetic alone.
+- Include **Quality Economics** and **Continuous Quality Learning** every time.
+
+## References
+
+- [PRFS-MTOD framework](https://github.com/rajsandilya/PRFS-MTOD)
+- [PRFS-MTOD Governing Factors](https://github.com/rajsandilya/PRFS-MTOD/blob/main/docs/Governing-Factors.md)
+- [Claude: Using CLAUDE.md files](https://claude.com/resources/articles/using-claude-md-files)
+- [Claude Code: Extensions and context](https://code.claude.com/docs/en/features-overview)
