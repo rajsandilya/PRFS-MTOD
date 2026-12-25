@@ -398,14 +398,6 @@ Escalation triggers checked:
 
 > **PRFS-MTOD should be comprehensive in scope, but proportional in application.** All eight dimensions remain available as a common quality language. The depth of assessment, number of scores, and amount of AI prompt context should be determined by the change's business and technical risk. Scores must be evidence-based, and governing factors should continuously test whether the process improves outcomes at a reasonable lifecycle cost.
 
-### Suggested next documentation changes
-
-1. Add a **Review Tiers** section to the main README.
-2. Add a **Risk Classification and Escalation** checklist.
-3. Introduce a **Scoring Calibration Guide** with stack-specific examples.
-4. Add **two-pass AI workflow** guidance to the IntelliJ/Junie HOW-TO and agent prompt.
-5. Track **Quality Economics** and **Continuous Quality Learning** evidence during adoption.
-
 ## References
 
 - [PRFS-MTOD repository](https://github.com/rajsandilya/PRFS-MTOD)
