@@ -99,9 +99,9 @@ Read @docs/PRFS-MTOD.md and use it as the review rubric.
 Review the OrderService implementation and its tests.
 Do not edit any files yet.
 First summarize the requirements and architecture context you can verify.
-Then identify missing context and review all eight PRFS-MTOD dimensions.
+Then identify missing context and select a risk tier. Review affected dimensions; assess all eight for a Full review.
 For every finding, cite file/line evidence, impact, and a proposed verification test.
-Assign a provisional 1-5 score per dimension and explain uncertainty.
+Assign evidence-based 1-5 scores to assessed dimensions; mark others Not assessed and explain uncertainty.
 Do not claim that tests were executed unless you actually run them.
 ```
 
@@ -136,6 +136,75 @@ Create `.junie/AGENTS.md` with this concise wrapper:
 
 Official references: [Junie guidelines and memory](https://junie.jetbrains.com/docs/guidelines-and-memory.html) and [JetBrains agent instructions](https://www.jetbrains.com/help/ai-assistant/configure-agent-behavior.html).
 
+## 5A. Risk-adaptive two-pass workflow
+
+This workflow extends the setup above. Choose review depth based on business and technical risk, then separate requirements-first implementation from the PRFS-MTOD audit.
+
+### 5A.1 Select a review tier
+
+Use `docs/Risk-Classification-and-Escalation.md` before generating or reviewing code.
+
+- **Lightweight:** Focus on affected dimensions for low-risk changes.
+- **Standard:** Review relevant dimensions and integration/operational impacts.
+- **Full:** Review all eight dimensions for high-risk changes, including critical business rules, security, schema, and architecture.
+
+**A small diff is not necessarily low risk.** Escalate when risk triggers or missing critical context demand it.
+
+### 5A.2 Pass 1, requirements-first implementation
+
+In Junie AI Chat, provide the feature requirements, expected outcomes, existing architecture, and essential security/deployment constraints. Attach relevant files using `@` or the file attachment UI.
+
+```text
+Implement [feature] using the current project's conventions.
+First identify missing business requirements and acceptance criteria.
+Preserve API, event, and data contracts. Include essential security,
+reliability, and deployment constraints from the start.
+Create meaningful tests with expected outcomes derived from requirements.
+Do not perform the full PRFS-MTOD scoring exercise during generation.
+Report changed files, assumptions, and actual test results if run.
+```
+
+### 5A.3 Pass 2, read-only PRFS-MTOD audit
+
+```text
+Read docs/PRFS-MTOD.md and docs/Risk-Classification-and-Escalation.md.
+Select and justify the review tier. Use docs/Scoring-Calibration-Guide.md
+for evidence anchors. Audit the relevant PRFS-MTOD dimensions; for a
+Full review, assess all eight. Cite exact file/line evidence and
+verification results. Separate confirmed defects from hypotheses.
+Do not edit files yet. Mark unassessed dimensions Not assessed.
+Include Quality Economics and Continuous Quality Learning.
+```
+
+### 5A.4 Optional Pass 3, approved remediation
+
+```text
+Fix only [approved finding ID]. Preserve unrelated behavior and files.
+Add an independent regression test, run approved project tests, and
+report actual commands and results. Reassess affected dimensions and
+propose updates to the PRFS-MTOD prompt or review checklist.
+```
+
+Review the diff yourself before accepting. Do not allow the agent to make unapproved production or infrastructure changes.
+
+### 5A.5 Record adoption evidence
+
+Use `docs/Adoption-Evidence-Tracker.md` to capture:
+
+- Review tier, rationale, and dimensions assessed.
+- Human and AI review effort.
+- Confirmed findings and false positives.
+- Tests executed and results.
+- Rework and later escaped defects.
+- Prompt/rubric improvements and accountable owners.
+
+**Quality Economics:** Compare actual costs and outcomes using comparable changes, without claiming unobserved savings.
+
+**Continuous Quality Learning:** Turn verified review gaps and incidents into versioned changes to requirements, architecture, prompts, tests, and checklists.
+
+
+---
+
 ## 6. First exercise: review code without changing it
 
 Choose a small, familiar Java class, such as `OrderService`, and its tests.
@@ -148,9 +217,8 @@ This is a READ-ONLY review: do not change files or execute destructive commands.
 
 1. Summarize the feature's purpose and assumptions from available evidence.
 2. Identify missing business rules, dependencies, and deployment context.
-3. Evaluate Functionality, Performance, Reliability, Security,
-   Maintainability, Testability, Observability, and Deployability.
-4. Give each dimension a provisional score from 1 to 5.
+3. Screen all eight dimensions for impact. Evaluate relevant dimensions for Lightweight/Standard reviews, or all eight for Full reviews.
+4. Score assessed dimensions from 1 to 5 with evidence; mark others Not assessed.
 5. List findings with severity, exact file/line, supporting evidence,
    impact, and a recommended improvement.
 6. Separate confirmed findings from concerns needing verification.
@@ -159,7 +227,7 @@ This is a READ-ONLY review: do not change files or execute destructive commands.
 9. Do not claim tests or scans were run unless you actually ran them.
 ```
 
-**Expected output:** A structured review with eight scores, evidence-based findings, missing context, and prioritized next steps. If Junie provides vague findings, ask it to point to exact lines and explain a concrete failure scenario.
+**Expected output:** A structured review with scores for assessed dimensions (all eight for a Full review), evidence-based findings, missing context, and prioritized next steps. If Junie provides vague findings, ask it to point to exact lines and explain a concrete failure scenario.
 
 ## 7. Validate the review yourself
 
@@ -289,7 +357,7 @@ Provide a suggested version note and a regression scenario.
 
 - [ ] IntelliJ IDEA opens and builds the selected project.
 - [ ] Junie can access the correct PRFS-MTOD `.md` prompt.
-- [ ] The initial review is read-only and covers all eight dimensions.
+- [ ] The initial review is read-only, screens all eight dimensions, and assesses the dimensions required by the selected tier.
 - [ ] Findings include evidence and distinguish facts from assumptions.
 - [ ] At least one important finding is independently validated.
 - [ ] Any approved change has a reviewed diff and appropriate test evidence.
@@ -307,6 +375,10 @@ Provide a suggested version note and a regression scenario.
 
 ## References
 
+- [Review Tiers](../../docs/Review-Tiers.md)
+- [Risk Classification and Escalation](../../docs/Risk-Classification-and-Escalation.md)
+- [Scoring Calibration Guide](../../docs/Scoring-Calibration-Guide.md)
+- [Adoption Evidence Tracker](../../docs/Adoption-Evidence-Tracker.md)
 - [PRFS-MTOD repository](https://github.com/rajsandilya/PRFS-MTOD)
 - [PRFS-MTOD agent prompt](https://github.com/rajsandilya/PRFS-MTOD/blob/main/claude/PRFS-MTOD.md)
 - [PRFS-MTOD Governing Factors](https://github.com/rajsandilya/PRFS-MTOD/blob/main/docs/Governing-Factors.md)
