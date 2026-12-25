@@ -27,9 +27,10 @@
 
 ```text
 Use @docs/PRFS-MTOD.md to review @src/main/java/.../OrderService.java
-and related tests. Do not edit files yet. Review all eight dimensions,
-include exact file/line evidence, list missing requirements and deployment
-context, and give a provisional scorecard. Add Quality Economics and
+and related tests. Do not edit files yet. Select a review tier using the
+risk classification checklist. Screen all eight dimensions and assess the
+relevant dimensions (all eight for Full review). Include exact file/line
+evidence, missing context, and a provisional scorecard. Add Quality Economics and
 Continuous Quality Learning recommendations. Do not claim tests ran unless
 execution results are available.
 ```
@@ -90,9 +91,57 @@ Can changes be released safely?
 
 ---
 
+## Risk-Adaptive Reviews and Two-Pass AI Workflow
+
+> Add this section to the existing IntelliJ/Junie PRFS-MTOD prompt, or reference it from `.junie/AGENTS.md`.
+
+## Review tier selection
+
+Before any PRFS-MTOD assessment, examine the change and the available business, architecture, security, and deployment context. If present, use `docs/Risk-Classification-and-Escalation.md` and `docs/Review-Tiers.md`.
+
+- **Lightweight:** Evaluate materially affected dimensions; label others `Not assessed`.
+- **Standard:** Evaluate relevant dimensions and cross-boundary risks.
+- **Full:** Evaluate all eight dimensions for high-impact or architecture-significant changes.
+
+Escalate for authentication/authorization, sensitive data, financial or critical business rules, schema and migration changes, external contracts, distributed transactions, deployment configuration, or unresolved major unknowns. Do not classify by line count alone.
+
+## Two-pass generation and review
+
+**Pass 1, implementation:** Prioritize correct business behavior and independently defined acceptance tests. Include essential security, data integrity, architecture, and deployment constraints up front. Do not bury requirements under a lengthy scorecard.
+
+**Pass 2, audit:** Perform a read-only PRFS-MTOD assessment at the selected tier. Cite exact file/line evidence, report confirmed defects separately from hypotheses, and recommend verification tests. Use `docs/Scoring-Calibration-Guide.md` if present.
+
+**Optional Pass 3, remediation:** Implement only approved corrections. Run relevant tests where permitted, report actual results, and re-evaluate affected dimensions.
+
+## Scoring safeguards
+
+- Score only dimensions supported by evidence; otherwise use `Not assessed`.
+- A total out of 40 is valid only if all eight dimensions were assessed. Otherwise state `Incomplete`.
+- Never let a high total cancel a critical release blocker.
+- Do not invent p99 latency targets, test coverage thresholds, or cloud configurations.
+- Keep the original eight dimensions and their score guides unchanged unless the framework owner approves a revision.
+
+## Governing factors
+
+**Quality Economics:** Report actual review and testing effort, tooling costs, rework, and available incident evidence. Distinguish observed costs from estimated risks. Do not claim ROI without comparable project data.
+
+**Continuous Quality Learning:** For confirmed findings, identify missing requirements, design guidance, AI prompts, tests, or release checks. Propose versioned updates with evidence and an owner. Do not silently modify the shared prompt.
+
+## Required output
+
+1. Tier and rationale.
+2. Requirements and missing context.
+3. Eight-dimension scorecard with scores or `Not assessed`.
+4. Findings with file/line evidence, impact, severity, and verification proposal.
+5. Actual test commands and results, if executed.
+6. Release blockers and human decision needed.
+7. Quality Economics and Continuous Quality Learning sections.
+
+---
+
 # Review Sequence
 
-Always review software in the following order:
+For the dimensions selected by the risk tier, review in the following order (screen all eight for potential impact):
 
 1. Functionality
 2. Performance
@@ -409,7 +458,7 @@ Suggested reporting fields:
 
 ## Governing factors in every output
 
-After the eight-dimension scorecard, include:
+After the tier-appropriate scorecard (with Not assessed where relevant), include:
 
 - **Quality Economics:** Immediate effort, likely lifecycle trade-offs, measurable costs, and evidence gaps.
 - **Continuous Quality Learning:** Root-cause lessons, proposed prompt/spec/test updates, owner, and validation plan.
@@ -418,7 +467,7 @@ After the eight-dimension scorecard, include:
 
 # Output Format
 
-Always provide a scorecard **and the two governing-factor sections**. Use the following example only as an illustration, not as an assessment of the current project.
+Always provide a **tier-appropriate scorecard** and the two governing-factor sections. Use the following example only as an illustration, not as an assessment of the current project.
 
 Example:
 
@@ -459,20 +508,20 @@ List optional future improvements.
 
 # AI Code Generation Mode
 
-Before generating code:
+Before generating code (Pass 1):
 
-1. Analyze requirements.
-2. Identify architectural concerns.
-3. Consider PRFS-MTOD dimensions.
-4. Generate solution.
+1. Analyze business requirements and independently defined acceptance criteria.
+2. Identify essential architecture, security, data integrity, and deployment constraints.
+3. Implement the smallest appropriate solution with meaningful tests.
+4. Defer the detailed scorecard to Pass 2.
 
-After generating code:
+After generating code (Pass 2):
 
-1. Self-evaluate using PRFS-MTOD.
-2. Score each category.
-3. Identify weaknesses.
-4. Refactor where beneficial.
-5. Produce final output.
+1. Select and justify the risk-based review tier.
+2. Audit relevant PRFS-MTOD dimensions; all eight for Full review.
+3. Score assessed dimensions only, using evidence; mark others Not assessed.
+4. Identify weaknesses and propose targeted fixes without editing in read-only review mode.
+5. Implement only approved improvements in an optional Pass 3, then verify and report.
 
 Always include a brief self-review, verified test evidence (if tests were run), and the two governing-factor sections. Do not implement speculative improvements without approval.
 
@@ -486,7 +535,7 @@ For pull requests:
 - Evaluate architecture impact.
 - Evaluate operational impact.
 - Evaluate deployment risk.
-- Assign PRFS-MTOD scores.
+- Select a review tier and assign evidence-based scores to assessed dimensions only.
 - Recommend Approval, Conditional Approval, or Rejection.
 
 ---
@@ -521,13 +570,17 @@ PRFS-MTOD exists to ensure generated software is not only functional, but scalab
 # Review completion rules for Junie
 
 - The eight original PRFS-MTOD dimensions remain the only scored categories, each from 1 to 5 when sufficient evidence exists.
-- Report a numerical total only for dimensions actually assessed. If any are unassessed, show the total as **Incomplete** rather than pretending a full score out of 40.
+- Report an overall score out of 40 only when all eight dimensions were assessed with evidence. If any are unassessed, show the overall score as **Incomplete**.
 - Do not determine "Production Ready: Yes" from an arithmetic score alone. Consider unresolved blockers, business requirements, security, tests, actual deployment context, and accountable human approval.
 - Prioritize critical correctness and security risks over cosmetic or stylistic improvements.
 - End with a concise list of **verified facts**, **assumptions/missing evidence**, **recommended next steps**, and **proposed learning updates**.
 
 ## References
 
+- [Review Tiers](../../docs/Review-Tiers.md)
+- [Risk Classification and Escalation](../../docs/Risk-Classification-and-Escalation.md)
+- [Scoring Calibration Guide](../../docs/Scoring-Calibration-Guide.md)
+- [Adoption Evidence Tracker](../../docs/Adoption-Evidence-Tracker.md)
 - [PRFS-MTOD framework](https://github.com/rajsandilya/PRFS-MTOD)
 - [PRFS-MTOD Governing Factors](https://github.com/rajsandilya/PRFS-MTOD/blob/main/docs/Governing-Factors.md)
 - [JetBrains Junie guidelines and memory](https://junie.jetbrains.com/docs/guidelines-and-memory.html)
